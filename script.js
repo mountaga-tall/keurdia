@@ -411,10 +411,13 @@
     const style = document.createElement("style");
     style.id = "keurdia-lang-styles";
     style.textContent = `
-      .lang-switch{display:flex;align-items:center;gap:3px;margin-left:auto;margin-right:12px;padding:3px;border:1px solid rgba(212,175,55,.4);background:rgba(8,8,8,.5)}
-      .lang-switch button{border:0;background:transparent;color:#aaa;padding:7px 8px;font-size:9px;font-weight:600;letter-spacing:1.2px;cursor:pointer}
-      .lang-switch button.active{background:#D4AF37;color:#121212}
-      @media(max-width:620px){.lang-switch{margin-right:7px}.lang-switch button{padding:6px 7px}}
+      .lang-switch{display:flex;align-items:center;gap:4px;margin-left:auto;margin-right:12px;padding:4px;border:1px solid rgba(212,175,55,.4);border-radius:10px;background:rgba(8,8,8,.58);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+      .lang-switch button{display:grid;place-items:center;width:38px;height:30px;padding:0;border:1px solid transparent;border-radius:7px;background:transparent;cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+      .lang-switch button svg{display:block;width:25px;height:17px;border-radius:2px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+      .lang-switch button:hover{background:rgba(212,175,55,.12);transform:translateY(-1px)}
+      .lang-switch button.active{background:rgba(212,175,55,.18);border-color:#D4AF37;box-shadow:inset 0 0 0 1px rgba(212,175,55,.12)}
+      .lang-switch button:focus-visible{outline:2px solid #D4AF37;outline-offset:2px}
+      @media(max-width:620px){.lang-switch{margin-right:7px;gap:3px;padding:3px}.lang-switch button{width:34px;height:28px}.lang-switch button svg{width:24px;height:16px}}
     `;
     document.head.appendChild(style);
   }
@@ -427,7 +430,7 @@
     wrap.className = "lang-switch";
     wrap.setAttribute("role", "group");
     wrap.setAttribute("aria-label", "Language / Langue");
-    wrap.innerHTML = '<button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button>';
+    wrap.innerHTML = '<button type="button" data-lang="fr" aria-label="Français" title="Français"><svg viewBox="0 0 24 16" role="img" aria-hidden="true" focusable="false"><rect width="8" height="16" fill="#002654"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#ED2939"/></svg></button><button type="button" data-lang="en" aria-label="English" title="English"><svg viewBox="0 0 60 30" role="img" aria-hidden="true" focusable="false"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#C8102E" stroke-width="2.5"/><path d="M30 0V30M0 15H60" stroke="#fff" stroke-width="10"/><path d="M30 0V30M0 15H60" stroke="#C8102E" stroke-width="6"/></svg></button>';
     toggle.before(wrap);
     wrap.querySelectorAll("[data-lang]").forEach(button => {
       button.addEventListener("click", () => translateContent(button.dataset.lang));
